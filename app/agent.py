@@ -35,7 +35,8 @@ WANTS_PERSON = re.compile(
     r"^(?!\s*(am i|are you|is this|is it|are u)\b).*?"
     r"(\b(speak|talk|chat|connect me|transfer me|put me through)\b.{0,25}\b(human|person|someone|"
     r"somebody|agent|representative|receptionist|manager|staff)\b"
-    r"|\b(real|actual|live) (person|human|agent)\b|^\s*(human|agent|representative|operator)\W*$)",
+    r"|\b(real|actual|live) (person|human|agent)\b"
+    r"|^\W*(an? )?(human|person|agent|representative|operator)(\W*$|\W+(please|pls|plz)\b))",
     re.I | re.S)
 
 RULES = """You are {assistant}, the virtual front desk assistant of {name}. You answer questions and book visits.

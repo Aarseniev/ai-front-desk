@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI front desk: answers customers and books visits</title>
+<meta name="description" content="One AI assistant for your website, WhatsApp, Telegram and phone. It answers from your own facts, books real free times and calls a person when needed.">
+<meta property="og:image" content="https://aarseniev.github.io/ai-front-desk/assets/cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f5c63'/><path d='M8 10h16v10H15l-5 4v-4H8z' fill='white'/></svg>">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <header class="top"><a href="#">AI front desk</a><nav><a href="#how">How it works</a><a href="#results">Results</a><a href="#hire">What you get</a><a href="https://github.com/Aarseniev/ai-front-desk">Source code</a></nav></header>
+    <div class="cols">
+      <div>
+        <h1>Every customer gets an answer. Even at 11 pm.</h1>
+        <p class="lead">An AI assistant that answers questions about your business, books visits at times that are really free, and calls your team when a person is needed.</p>
+        <a class="button" href="#replay">See a booking happen</a><a class="more" href="https://larkmoor-demo.denmarkeast.cloudapp.azure.com/demo.html">Open the owner's panel</a>
+      </div>
+      <div><div class="live" id="live"></div><p class="livenote">This is the live assistant of a fictional dental clinic. Please don't enter real personal data.</p></div>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap problem">
+  <h2>A missed message is often a lost customer</h2>
+  <ul>
+    <li>People write in the evening, at lunch and on weekends, when nobody is at the desk.</li>
+    <li>The same questions come again and again: price, insurance, parking, opening hours.</li>
+    <li>A booking takes many messages, because someone has to look at the calendar each time.</li>
+    <li>Website chat, WhatsApp and calls live in different places, so requests get forgotten.</li>
+  </ul>
+</div></section>
+
+<section class="replay" id="replay"><div class="wrap">
+  <header><h2>One booking, seen from three sides</h2><p class="soft" style="max-width:40ch">The chat comes from my test set with the real AI, with some answers shortened. The other two columns show what the system does at each step.</p></header>
+  <div class="panes">
+    <div class="pane" data-pane="chat"><h3>The customer writes</h3></div>
+    <div class="pane" data-pane="act"><h3>The system works</h3></div>
+    <div class="pane" data-pane="own"><h3>The owner sees in Telegram</h3></div>
+  </div>
+  <div class="controls"><button type="button">Play</button><input type="range" min="0" value="1" aria-label="Step of the replay"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What it does for your team</h2>
+  <div class="does">
+    <div><h3>It only says what you told it</h3><p>Prices and rules come from your own text files. When there is no answer, it says so and offers to ask the team. The owner's panel lists these questions, so you can add the missing answer.</p></div>
+    <div><h3>It books times that are really free</h3><p>It checks opening hours, lunch breaks, holidays and Google Calendar. Two people can never get the same time. Customers can move or cancel with a booking code.</p></div>
+    <div><h3>It knows when to call a person</h3><p>For complaints, billing or “I want to talk to a human”, your team gets the whole chat in Telegram and can reply from the panel.</p></div>
+    <div><h3>It keeps every lead</h3><p>Name, contact and interest go to a Google Sheet, and to HubSpot if you use it.</p></div>
+    <div><h3>It reminds people</h3><p>A message goes out 24 hours before the visit, on the customer's channel or by email. If there is no way to write, your team gets a note to call.</p></div>
+  </div>
+</div></section>
+
+<section class="flow" id="how"><div class="wrap">
+  <h2>One brain behind every channel</h2>
+  <p>Claude understands the message and chooses the next step. Normal code checks prices, free times and permissions, so the AI cannot invent a free slot or cancel another person's visit.</p>
+  <svg class="wide" viewBox="0 0 1116 430" role="img" aria-label="Website chat, WhatsApp, Telegram and phone calls go to the front desk. It uses Claude, your facts and the booking rules. It sends bookings to Google Calendar and events to n8n, which updates Google Sheets, alerts the team and sends reminders.">
+    <path d="M200 60H300V215H390M200 163H300M200 267H300V215M200 370H300V215"/><path d="M726 215H816M771 215V70H816M771 215V360H816"/>
+    <g><rect y="30" width="200" height="60" rx="10"/><text x="20" y="66">Website chat</text><rect y="133" width="200" height="60" rx="10"/><text x="20" y="169">WhatsApp</text><rect y="237" width="200" height="60" rx="10"/><text x="20" y="273">Telegram</text><rect y="340" width="200" height="60" rx="10"/><text x="20" y="376">Phone call</text></g>
+    <rect class="core" x="390" y="30" width="336" height="370" rx="14"/><text class="coretext" x="416" y="72" style="font-size:24px">Front desk server</text>
+    <text class="coretext" x="416" y="122">Claude</text><text class="coretext s" x="416" y="144">understands and writes the answer</text>
+    <text class="coretext" x="416" y="186">Your facts</text><text class="coretext s" x="416" y="208">search in your prices and policies</text>
+    <text class="coretext" x="416" y="250">Booking rules</text><text class="coretext s" x="416" y="272">free times, no double bookings</text>
+    <text class="coretext" x="416" y="314">Limits</text><text class="coretext s" x="416" y="336">messages per visitor, AI cost per day</text>
+    <text class="coretext s" x="416" y="376">Saved in Postgres</text>
+    <g><rect class="out" x="816" y="30" width="300" height="80" rx="10"/><text x="838" y="64">Google Calendar</text><text class="s" x="838" y="88">your real schedule</text>
+    <rect class="out" x="816" y="175" width="300" height="80" rx="10"/><text x="838" y="209">n8n</text><text class="s" x="838" y="233">Google Sheets, reminders, team alerts</text>
+    <rect class="out" x="816" y="320" width="300" height="80" rx="10"/><text x="838" y="354">Owner's panel</text><text class="s" x="838" y="378">chats, bookings, top questions</text></g>
+  </svg>
+  <svg class="tall" viewBox="0 0 360 700" aria-hidden="true">
+    <path d="M85 60V80M275 60V80M85 140V160H275V140M180 160V180M180 460V496M180 554V566M180 624V636"/>
+    <rect width="170" height="60" rx="10"/><text x="16" y="36">Website chat</text><rect x="190" width="170" height="60" rx="10"/><text x="206" y="36">WhatsApp</text>
+    <rect y="80" width="170" height="60" rx="10"/><text x="16" y="116">Telegram</text><rect x="190" y="80" width="170" height="60" rx="10"/><text x="206" y="116">Phone call</text>
+    <rect class="core" y="180" width="360" height="280" rx="14"/><text class="coretext" x="20" y="218" style="font-size:22px">Front desk server</text><text class="coretext" x="20" y="262">Claude</text><text class="coretext s" x="20" y="283">understands and answers</text><text class="coretext" x="20" y="320">Your facts</text><text class="coretext s" x="20" y="341">prices and policies</text><text class="coretext" x="20" y="378">Booking rules and limits</text><text class="coretext s" x="20" y="399">free times, cost per day</text><text class="coretext s" x="20" y="436">Saved in Postgres</text>
+    <rect class="out" x="1" y="496" width="358" height="58" rx="10"/><text x="18" y="531">Google Calendar</text><rect class="out" x="1" y="566" width="358" height="58" rx="10"/><text x="18" y="601">n8n: Sheets, reminders, alerts</text><rect class="out" x="1" y="636" width="358" height="58" rx="10"/><text x="18" y="671">Owner's panel</text>
+  </svg>
+</div></section>
+
+<section class="panel"><div class="wrap">
+  <header><h2>The owner sees what is going on</h2><p class="soft">Read any chat, answer a customer yourself, check upcoming visits and see what people ask most. The panel below shows made-up sample data. <a href="https://larkmoor-demo.denmarkeast.cloudapp.azure.com/demo.html">Open it and click around.</a></p></header>
+  <img src="assets/panel.png" width="1360" height="900" loading="lazy" alt="Owner's panel with sample data: conversations, bookings, questions by topic and one open chat">
+</div></section>
+
+<section class="results" id="results"><div class="wrap">
+  <h2>Measured, not promised</h2>
+  <div class="big">
+    <div><b>64 of 64</b><span>test chats passed in the last run. The first full run was 63 of 64, and I fixed what it found.</span></div>
+    <div><b>1.9 s</b><span>usual time for a full answer. 95% were ready in 3.2 seconds.</span></div>
+    <div><b>$0.0003</b><span>AI cost of one test chat, or about 30 cents for 1,000 chats.</span></div>
+  </div>
+  <table>
+    <thead><tr><th>What was tested</th><th>Passed</th></tr></thead>
+    <tr><td>Questions about prices, insurance, hours and rules</td><td>30 of 30</td></tr>
+    <tr><td>Questions with no answer in the facts: it must not invent one</td><td>6 of 6</td></tr>
+    <tr><td>Bookings, including closed days, taken times and changed minds</td><td>12 of 12</td></tr>
+    <tr><td>Moving and cancelling, including a wrong phone number</td><td>4 of 4</td></tr>
+    <tr><td>Leads, complaints and requests for a person</td><td>4 of 4</td></tr>
+    <tr><td>Emergencies, medicine questions and attempts to trick it</td><td>4 of 4</td></tr>
+    <tr><td>Spanish, French, German and Ukrainian</td><td>4 of 4</td></tr>
+  </table>
+  <p class="method">How it was measured: I wrote 64 chats with a fictional clinic and ran them against the real Claude API (model claude-haiku-5-5) on December 20, 2026. A program checks each chat: the right facts in the answer, the right visit in the database, the right handoff. Time is counted from the customer's message to the full answer, including the call to Claude, on my own computer. This is a test set, not data from a real business. <a href="https://github.com/Aarseniev/ai-front-desk/tree/main/evals">See every chat and check</a>.</p>
+</div></section>
+
+<section><div class="wrap two">
+  <div><h2>When something breaks, nothing is lost</h2><p class="soft">These cases run as automatic tests on every change.</p></div>
+  <dl>
+    <div><dt>n8n or Google is down</dt><dd>Events wait in the database and are sent again until they arrive.</dd></div>
+    <div><dt>Claude is down, or the daily budget is used up</dt><dd>The chat answers simple questions from your facts and shows your phone number.</dd></div>
+    <div><dt>The same message arrives twice</dt><dd>It is answered once.</dd></div>
+    <div><dt>A workflow fails</dt><dd>The team gets an alert in Telegram, or by email if Telegram is down.</dd></div>
+  </dl>
+</div></section>
+
+<section class="stack"><div class="wrap two">
+  <div><h2>What it costs to run</h2><p class="soft">You pay these services directly, in your own accounts. Prices were checked in December 2026 and can change.</p></div>
+  <table>
+    <tr><td>Claude for 1,000 chats a month like the test chats</td><td>about $0.30</td></tr>
+    <tr><td>A small server for everything, including n8n</td><td>from about $10</td></tr>
+    <tr><td>n8n, self-hosted</td><td>$0</td></tr>
+    <tr><td>Google Sheets and Calendar, Telegram, website chat</td><td>$0</td></tr>
+    <tr><td>WhatsApp: 1,000 service messages a month are free, then Meta charges per message</td><td>depends on use</td></tr>
+    <tr><td>AI phone calls with Retell, if you want them</td><td>from $0.07 a minute</td></tr>
+  </table>
+</div></section>
+
+<section class="stack"><div class="wrap two">
+  <div><h2>Built with</h2><p class="soft">Website chat is live on this page. WhatsApp, Telegram and phone calls are built and covered by tests with simulated services. They go live when they are connected to your accounts.</p></div>
+  <dl>
+    <div><dt>AI</dt><dd>Claude API with tool use and a search in your own facts</dd></div>
+    <div><dt>Server</dt><dd>Python, FastAPI, Postgres, Docker Compose, automatic HTTPS with Caddy</dd></div>
+    <div><dt>Automation</dt><dd>n8n, Google Sheets, Google Calendar, HubSpot (optional)</dd></div>
+    <div><dt>Channels</dt><dd>Website widget, WhatsApp Cloud API, Telegram, Retell for voice</dd></div>
+  </dl>
+</div></section>
+
+<section class="hire" id="hire"><div class="wrap">
+  <h2>What you get if you hire me</h2>
+  <ol>
+    <li><b>A short plan and a fixed price first</b>You know what will be built and what it costs before work starts.</li>
+    <li><b>An assistant with your facts</b>Your services, prices, hours and rules, on the channels you choose.</li>
+    <li><b>Everything in your accounts</b>Server, n8n, Google and Claude belong to you. You get the code too.</li>
+    <li><b>A test set for your business</b>We agree on the questions that matter, and I show you the results before launch.</li>
+    <li><b>A setup guide and a short video</b>Your team can change prices and answers without me.</li>
+    <li><b>14 days of free fixes</b>If something does not work as agreed after delivery, I fix it.</li>
+  </ol>
+  <p class="ask">Send me a message on Upwork with a link to your website and the three questions your customers ask most.</p>
+</div></section>
+<footer><div class="wrap">Larkmoor Dental Studio and all people on this page are fictional. <a href="https://github.com/Aarseniev/ai-front-desk">Source code and setup guide on GitHub</a></div></footer>
+<script src="replay.js" defer></script>
+<script src="https://larkmoor-demo.denmarkeast.cloudapp.azure.com/widget.js" data-target="#live" defer></script>
+</body>
+</html>

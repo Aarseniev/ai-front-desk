@@ -49,7 +49,7 @@ wait_for 'get http://mock/ | grep -q "Unknown front desk event: nonsense"'
 say "Telegram is down: the event waits and arrives later, the failure goes to email"
 get http://mock/fail >/dev/null
 curl -skf --resolve app.localhost:443:127.0.0.1 https://app.localhost/api/chat -H 'Content-Type: application/json' \
-  -d '{"message":"human please, SECOND-CUSTOMER"}' >/dev/null
+  -d '{"message":"human please, SECOND-CUSTOMER"}' | grep -q '"handoff":true'
 wait_for "get http://mail:8025/api/v1/messages | grep -q 'Workflow failed'"
 get http://mock/ | grep -q SECOND-CUSTOMER && { echo "should not have arrived yet"; exit 1; }
 get http://mock/work >/dev/null

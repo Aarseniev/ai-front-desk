@@ -440,6 +440,14 @@ def test_old_conversations_are_deleted(store, sched, clock):
 
 
 @pytest.mark.parametrize("message, person", [
+    ("human please, my order is late", True), ("Agent pls", True), ("a person please", True),
+    ("person of contact for billing?", False), ("is the human body model free?", False),
+])
+def test_short_requests_for_a_person(message, person):
+    assert bool(WANTS_PERSON.search(message)) is person
+
+
+@pytest.mark.parametrize("message, person", [
     ("I want to talk to a human", True), ("Agent", True), ("hi!\ncan i speak with someone please", True),
     ("am i talking to a real person or a bot?", False), ("Are you a real person?", False),
     ("Do you treat nervous people?", False), ("Is this a live agent?", False)])

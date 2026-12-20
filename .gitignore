@@ -7,3 +7,4 @@ secrets/
 evals/results/*.jsonl
 backups/
 tests/stack/out/
+.taste-skill/
