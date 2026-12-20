@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from app.agent import Assistant
+from app.agent import WANTS_PERSON, Assistant
 from app.business import load_business
 from app.calendars import GoogleCalendar
 from app.knowledge import KnowledgeBase
@@ -437,3 +437,11 @@ def test_old_conversations_are_deleted(store, sched, clock):
     store.purge(7)
     assert store.conversation("web:a") is None and store.messages("web:a") == []
     assert store.appointment(a["ref"]) is None
+
+
+@pytest.mark.parametrize("message, person", [
+    ("I want to talk to a human", True), ("Agent", True), ("hi!\ncan i speak with someone please", True),
+    ("am i talking to a real person or a bot?", False), ("Are you a real person?", False),
+    ("Do you treat nervous people?", False), ("Is this a live agent?", False)])
+def test_who_asks_for_a_person(message, person):
+    assert bool(WANTS_PERSON.search(message)) is person

@@ -62,7 +62,7 @@ class Settings:
             # the Anthropic SDK reads ANTHROPIC_API_KEY itself
             ai_enabled=bool(_env("ANTHROPIC_API_KEY")) and _env("AI_ENABLED", "1") != "0",
             claude_model=_env("CLAUDE_MODEL", d.claude_model),
-            claude_effort=_env("CLAUDE_EFFORT", d.claude_effort),
+            claude_effort=_env("AI_EFFORT", d.claude_effort),
             daily_budget_usd=float(_env("DAILY_BUDGET_USD", "1.0")),
             chat_per_minute=int(_env("CHAT_PER_MINUTE", "12")),
             chat_per_day=int(_env("CHAT_PER_DAY", "80")),
