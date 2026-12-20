@@ -10,6 +10,12 @@
 }
 
 {$N8N_DOMAIN} {
+	# Webhooks are open to everyone, the n8n editor only to the addresses in N8N_ALLOWED_IPS.
+	@blocked {
+		not path /webhook/* /healthz
+		not remote_ip {$N8N_ALLOWED_IPS:0.0.0.0/0 ::/0}
+	}
+	respond @blocked "Not available from your address" 403
 	reverse_proxy n8n:5678 {
 		flush_interval -1
 	}

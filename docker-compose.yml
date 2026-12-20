@@ -60,6 +60,7 @@ services:
     environment:
       APP_DOMAIN: ${APP_DOMAIN:-app.localhost}
       N8N_DOMAIN: ${N8N_DOMAIN:-n8n.localhost}
+      N8N_ALLOWED_IPS: ${N8N_ALLOWED_IPS:-0.0.0.0/0 ::/0}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy:/data
