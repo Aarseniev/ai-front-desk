@@ -1,0 +1,8 @@
+# Only for the automated test: fake Telegram and a fake mail server next to the real system.
+services:
+  mock:
+    image: python:3.14-slim
+    command: python /mock.py
+    volumes: ["./tests/stack/mock.py:/mock.py:ro"]
+  mail:
+    image: axllent/mailpit:latest

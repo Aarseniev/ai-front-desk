@@ -1,0 +1,70 @@
+# The whole system on one server:  docker compose up -d --build
+# On two small servers: run "app db caddy" on one and "--no-deps n8n caddy" on the other.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://frontdesk:${POSTGRES_PASSWORD:?run deploy/setup.sh first}@db:5432/frontdesk
+    volumes:
+      - ./config:/srv/config:ro
+      - ./knowledge:/srv/knowledge:ro
+      - ./secrets:/srv/secrets:ro
+    depends_on:
+      db: {condition: service_healthy}
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: frontdesk
+      POSTGRES_DB: frontdesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run deploy/setup.sh first}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U frontdesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_IMAGE_TAG:-3.6.8}
+    restart: unless-stopped
+    environment:
+      N8N_HOST: ${N8N_DOMAIN:-n8n.localhost}
+      N8N_PROTOCOL: https
+      N8N_EDITOR_BASE_URL: https://${N8N_DOMAIN:-n8n.localhost}/
+      N8N_WEBHOOK_URL: https://${N8N_DOMAIN:-n8n.localhost}/
+      N8N_PROXY_HOPS: 1
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?run deploy/setup.sh first}
+      # The workflows have no Code nodes, so there is no task runner container here.
+      N8N_RUNNERS_MODE: external
+      N8N_RUNNERS_AUTH_TOKEN: ${N8N_RUNNERS_AUTH_TOKEN:?run deploy/setup.sh first}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_DEFAULT_BINARY_DATA_MODE: filesystem
+      GENERIC_TIMEZONE: ${TIMEZONE:-America/Chicago}
+      TZ: ${TIMEZONE:-America/Chicago}
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: 336
+    volumes:
+      - n8n:/home/node/.n8n
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-app.localhost}
+      N8N_DOMAIN: ${N8N_DOMAIN:-n8n.localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+volumes:
+  db:
+  n8n:
+  caddy:

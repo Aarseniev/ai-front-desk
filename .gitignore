@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 secrets/
 evals/results/*.jsonl
+backups/
+tests/stack/out/

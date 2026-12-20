@@ -1,0 +1,17 @@
+# HTTPS certificates are requested and renewed automatically.
+{$APP_DOMAIN} {
+	encode gzip
+	# the n8n API is only for n8n: it needs the secret, and is limited in size here
+	request_body {
+		max_size 1MB
+	}
+	reverse_proxy app:8000
+	header Strict-Transport-Security "max-age=31536000"
+}
+
+{$N8N_DOMAIN} {
+	reverse_proxy n8n:5678 {
+		flush_interval -1
+	}
+	header Strict-Transport-Security "max-age=31536000"
+}
