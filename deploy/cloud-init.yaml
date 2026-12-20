@@ -1,0 +1,19 @@
+#cloud-config
+# First-boot setup for a small Ubuntu 24.04 server: Docker, swap, automatic security updates.
+package_update: true
+packages: [docker.io, docker-compose-v2, unattended-upgrades]
+swap:
+  filename: /swapfile
+  size: 4294967296
+  maxsize: 4294967296
+write_files:
+  - path: /etc/sysctl.d/60-small-server.conf
+    content: |
+      vm.swappiness=30
+  - path: /etc/docker/daemon.json
+    content: |
+      {"log-driver": "json-file", "log-opts": {"max-size": "10m", "max-file": "3"}}
+runcmd:
+  - sysctl --system
+  - usermod -aG docker azureuser
+  - systemctl restart docker

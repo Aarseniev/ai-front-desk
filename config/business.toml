@@ -1,0 +1,93 @@
+# Everything specific to one business. The demo clinic is fictional.
+[business]
+name = "Larkmoor Dental Studio"
+assistant_name = "Mia"
+timezone = "America/Chicago"
+address = "120 Example Avenue, Austin, TX"
+phone = "+1 (512) 555-0142"
+email = "hello@larkmoor-dental.example"
+
+[booking]
+min_notice_minutes = 120
+horizon_days = 60
+slot_step_minutes = 30
+reminder_hours = 24
+cancel_cutoff_hours = 2
+
+# Opening hours, local time. A missing day means closed.
+[hours]
+mon = ["08:00", "17:00"]
+tue = ["08:00", "17:00"]
+wed = ["10:00", "19:00"]
+thu = ["08:00", "17:00"]
+fri = ["08:00", "14:00"]
+
+[[closed]]
+date = "2026-12-25"
+reason = "Christmas Day"
+[[closed]]
+date = "2027-01-01"
+reason = "New Year's Day"
+
+[[providers]]
+id = "dr-hale"
+name = "Dr. Nora Hale"
+role = "General dentist"
+days = ["mon", "tue", "wed", "thu"]
+lunch = ["12:00", "13:00"]
+
+[[providers]]
+id = "dr-okada"
+name = "Dr. Ben Okada"
+role = "General and cosmetic dentist"
+days = ["tue", "wed", "thu", "fri"]
+lunch = ["12:30", "13:30"]
+
+[[providers]]
+id = "lena"
+name = "Lena Ortiz"
+role = "Dental hygienist"
+days = ["mon", "tue", "wed", "thu", "fri"]
+lunch = ["12:00", "13:00"]
+
+[[services]]
+id = "new-patient"
+name = "New patient exam and X-rays"
+minutes = 60
+price = "$149"
+providers = ["dr-hale", "dr-okada"]
+
+[[services]]
+id = "cleaning"
+name = "Teeth cleaning"
+minutes = 60
+price = "$120"
+providers = ["lena"]
+
+[[services]]
+id = "checkup"
+name = "Check-up for existing patients"
+minutes = 30
+price = "$75"
+providers = ["dr-hale", "dr-okada"]
+
+[[services]]
+id = "whitening"
+name = "In-office whitening"
+minutes = 90
+price = "$390"
+providers = ["dr-okada"]
+
+[[services]]
+id = "filling"
+name = "Tooth-colored filling"
+minutes = 60
+price = "from $210"
+providers = ["dr-hale", "dr-okada"]
+
+[[services]]
+id = "emergency"
+name = "Urgent visit (pain, broken tooth)"
+minutes = 30
+price = "$95"
+providers = ["dr-hale", "dr-okada"]
