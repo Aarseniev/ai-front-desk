@@ -27,7 +27,7 @@ wait_for 'curl -skf --resolve app.localhost:443:127.0.0.1 https://app.localhost/
 curl -sk --resolve app.localhost:443:127.0.0.1 https://app.localhost/ | grep -q widget.js
 
 say "workflows import and start"
-wait_for "get http://n8n:5678/healthz"
+wait_for "get http://n8n:5678/healthz/readiness"
 dc exec -T n8n sh -c 'cat > /tmp/t.json; n8n import:credentials --input=/tmp/t.json; rm /tmp/t.json' < tests/stack/out/creds
 WORKFLOW_DIR=tests/stack/out bash deploy/n8n-import.sh "${F[@]}"
 SECRET="os.environ['N8N_SECRET']"
