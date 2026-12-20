@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 F=(-f docker-compose.yml -f docker-compose.test.yml)
 dc() { docker compose "${F[@]}" "$@"; }
-trap 'code=$?; [ $code = 0 ] || { dc ps -a; dc logs --tail 60 app n8n caddy; }; exit $code' EXIT
+trap 'code=$?; [ $code = 0 ] || { dc ps -a; dc logs --tail 25 app n8n; get http://mail:8025/api/v1/messages; dc cp n8n:/home/node/.n8n/. /tmp/n8ndata >/dev/null; python3 tests/stack/show_errors.py /tmp/n8ndata/database.sqlite; }; exit $code' EXIT
 say() { echo "== $*"; }
 wait_for() { for _ in $(seq 90); do eval "$1" >/dev/null 2>&1 && return 0; sleep 2; done; echo "TIMEOUT: $1"; return 1; }
 in_app() { dc exec -T app python -c "$1"; }
